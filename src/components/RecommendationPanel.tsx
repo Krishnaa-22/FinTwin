@@ -1,0 +1,5 @@
+import {Lightbulb} from 'lucide-react';
+import type {ModelResult} from '@/lib/financialModel';
+export function RecommendationPanel({recommendation}:{recommendation:ModelResult['recommendation']}){
+ return <div className="panel p-6 bg-gradient-to-br from-white to-sand-50"><div className="flex items-start gap-3 mb-4"><div className="w-9 h-9 rounded-lg bg-olive-800 flex items-center justify-center text-sand-50 shrink-0"><Lightbulb size={18}/></div><div><div className="text-sm font-semibold text-ink-800">{recommendation.title}</div><p className="text-sm text-sand-600 mt-1">{recommendation.narrative}</p></div></div><div className="grid md:grid-cols-2 gap-6"><div><div className="label mb-3">Next steps</div>{recommendation.actions.map((x,i)=><p key={i} className="text-sm text-ink-700 mb-2">{i+1}. {x}</p>)}</div><div><div className="label mb-3">Current evidence</div>{recommendation.results.map((x,i)=><p key={i} className="text-sm text-ink-700 mb-2">• {x}</p>)}</div></div><p className="mt-5 border-t border-sand-200 pt-4 text-xs text-sand-500">Descriptive guidance only. FinTwin never changes financial records automatically.</p></div>
+}
